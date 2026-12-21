@@ -6,6 +6,57 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <title>The Scroll - Your Weekly Gaming Podcast</title>
     <style>
+        /* Default Light Mode */
+:root {
+    --bg-color: #f9f9fb;
+    --card-bg: #ffffff;
+    --text-color: #1a1a2e;
+    --muted-text: #555566;
+    --border-color: #e0e0e8;
+    --accent-color: #6a0dad; /* Adjust to my LilacBoots purple */
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    --bg-color: #0f0f17;
+    --card-bg: #1a1a26;
+    --text-color: #f0f0f5;
+    --muted-text: #a0a0b5;
+    --border-color: #2c2c3e;
+    --accent-color: #b57edc;
+}
+
+/* Apply the variables to your page */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Example for blog cards / episode boxes / containers */
+.blog-post,
+.episode-card,
+.host-profile {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+/* Toggle Button Styling */
+#theme-toggle {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+#theme-toggle:hover {
+    border-color: var(--accent-color);
+}
         /* --- Google Fonts Import --- */
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Patrick+Hand&display=swap');
 
