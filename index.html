@@ -75,9 +75,7 @@ body {
     background-color: rgba(138, 79, 255, 0.12);
     transform: scale(1.1);
 }
-        .main-nav a { color: var(--text-color); text-decoration: none; font-weight: bold; padding: 10px 15px; transition: color 0.3s ease; }
-        .main-nav a:hover { color: var(--gradient-start); }
-        
+                
         /* --- Hero Section --- */
         .hero { text-align: center; padding: 80px 20px; }
         .gradient-text {
@@ -124,7 +122,7 @@ body {
 
         /* --- Episode Grid --- */
         .episodes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 50px 0; }
-        .episode-card { background: var(--white-color); border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .episode-card { background: var(--card-bg); color: var(--text-color); border-color: var(--border-color); border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
         /* --- Listen Now Section --- */
 #listen { padding: 60px 0; text-align: center; }
 .platform-links a {
@@ -153,11 +151,13 @@ body {
     border-radius: 8px;
     font-family: var(--body-font);
     font-size: 1rem;
-    background-color: var(--white-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
     margin-bottom: 10px; /* Extra insurance for spacing */
 }
     
-}
+
 #contact-form button {
     margin-top: 30px; /* This creates the gap you see in your 'before' photo */
     cursor: pointer;
@@ -290,14 +290,14 @@ body {
 
     if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
         body.classList.add('dark-mode');
-        toggleBtn.textContent = '☀️ Light';
+        toggleBtn.textContent = '☀️';
     }
 
     // 2. Toggle and save on click
     toggleBtn.addEventListener('click', () => {
         body.classList.toggle('dark-mode');
         const isDark = body.classList.contains('dark-mode');
-        toggleBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+        toggleBtn.textContent = isDark ? '☀️' : '🌙';
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
 </script>
