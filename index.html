@@ -6,118 +6,123 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <title>The Scroll - Your Weekly Gaming Podcast</title>
     <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Patrick+Hand&display=swap');
+        /* --- Google Fonts Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Patrick+Hand&display=swap');
 
-:root {
-    --bg-color: #F5F0FA;
-    --card-bg: #FFFFFF;
-    --header-bg: rgba(255, 255, 255, 0.7);
-    --text-color: #4B2A4E;
-    --muted-text: #555566;
-    --border-color: rgba(0, 0, 0, 0.05);
-    --gradient-start: #8A4FFF;
-    --gradient-end: #E89AFE;
-    --white-color: #FFFFFF;
-    --heading-font: 'Patrick Hand', cursive;
-    --body-font: 'Montserrat', sans-serif;
-}
+        /* --- CSS Variables (Default Light Mode) --- */
+        :root {
+            --bg-color: #F5F0FA;
+            --card-bg: #FFFFFF;
+            --header-bg: rgba(255, 255, 255, 0.7);
+            --text-color: #4B2A4E;
+            --muted-text: #555566;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --gradient-start: #8A4FFF;
+            --gradient-end: #E89AFE;
+            --white-color: #FFFFFF;
+            --heading-font: 'Patrick Hand', cursive;
+            --body-font: 'Montserrat', sans-serif;
+        }
 
-body.dark-mode {
-    --bg-color: #0f0f17;
-    --card-bg: #1a1a26;
-    --header-bg: rgba(15, 15, 23, 0.85);
-    --text-color: #f0f0f5;
-    --muted-text: #a0a0b5;
-    --border-color: #2c2c3e;
-}
+        /* --- Dark Mode Overrides --- */
+        body.dark-mode {
+            --bg-color: #0f0f17;
+            --card-bg: #1a1a26;
+            --header-bg: rgba(15, 15, 23, 0.85);
+            --text-color: #f0f0f5;
+            --muted-text: #a0a0b5;
+            --border-color: #2c2c3e;
+        }
 
-body {
-    margin: 0;
-    font-family: var(--body-font);
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
+        html { scroll-behavior: smooth; }
 
-/* Navigation (Same as Index) */
-.main-header {
-    background: var(--header-bg);
-    backdrop-filter: blur(10px);
-    padding: 10px 0;
-    position: sticky;
-    top: 0;
-    border-bottom: 1px solid var(--border-color);
-}
-.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-h1, h2, h3 { font-family: var(--heading-font); font-weight: 400; }
-h1 { font-size: 4rem; margin-bottom: 1rem; }
-h2 { font-size: 3rem; text-align: center; margin-top: 40px; margin-bottom: 30px; }
-img { max-width: 100%; height: auto; }
+        body {
+            margin: 0;
+            font-family: var(--body-font);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
 
-.main-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color: var(--text-color);
-    font-family: var(--heading-font);
-    font-size: 2rem;
-}
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3 { font-family: var(--heading-font); font-weight: 400; }
+        h1 { font-size: 4rem; margin-bottom: 1rem; }
+        h2 { font-size: 3rem; text-align: center; margin-top: 40px; margin-bottom: 30px; width: 100%; }
+        img { max-width: 100%; height: auto; }
 
-.logo img {
-    width: 60px;
-    margin-right: 15px;
-}
+        /* --- Header & Navigation --- */
+        .main-header {
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-.main-nav {
-    display: flex;
-    align-items: center;
-}
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-.main-nav ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    align-items: center;
-}
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            font-family: var(--heading-font);
+            font-size: 2rem;
+        }
 
-.main-nav a {
-    color: var(--text-color);
-    text-decoration: none;
-    font-weight: bold;
-    padding: 10px 15px;
-    transition: color 0.3s ease;
-}
+        .logo img { width: 60px; margin-right: 15px; }
 
-.main-nav a:hover {
-    color: var(--gradient-start);
-}
-#theme-toggle {
-    background: transparent;
-    color: var(--text-color);
-    border: none;
-    padding: 6px;
-    margin-left: 6px;
-    font-size: 1.15rem;
-    line-height: 1;
-    cursor: pointer;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-#theme-toggle:hover {
-    background-color: rgba(138, 79, 255, 0.12);
-    transform: scale(1.1);
-}
-                
+        .main-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 15px;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover { color: var(--gradient-start); }
+
+        #theme-toggle {
+            background: transparent;
+            color: var(--text-color);
+            border: none;
+            padding: 6px;
+            margin-left: 6px;
+            font-size: 1.15rem;
+            line-height: 1;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        #theme-toggle:hover {
+            background-color: rgba(138, 79, 255, 0.12);
+            transform: scale(1.1);
+        }
+
         /* --- Hero Section --- */
         .hero { text-align: center; padding: 80px 20px; }
         .gradient-text {
@@ -137,76 +142,127 @@ img { max-width: 100%; height: auto; }
             transition: transform 0.3s ease;
         }
         .cta-button:hover { transform: scale(1.05); }
-        /* --- Styling to put hosts side-by-side --- */
-.hosts-container {
-    display: flex; /* This aligns them in a row */
-    justify-content: center; /* Centers the two profiles */
-    align-items: flex-start;
-    gap: 60px; /* Adjust this to change the space between you and Frank */
-    margin-top: 40px;
-}
 
-.host-profile {
-    flex: 1; 
-    max-width: 400px;
-    text-align: center;
-}
+        /* --- Hosts Section --- */
+        .hosts-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
 
-.host-profile img {
-    width: 200px; /* Adjusted to match your screenshot size */
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid var(--white-color);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
-}
+        .host-profile {
+            flex: 1;
+            min-width: 260px;
+            max-width: 400px;
+            text-align: center;
+        }
 
-        /* --- Episode Grid --- */
-        .episodes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 50px 0; }
-        .episode-card { background: var(--card-bg); color: var(--text-color); border-color: var(--border-color); border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .host-profile img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        /* --- Episode Grid (Centered & Compact) --- */
+        .episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            padding: 30px 0;
+            max-width: 900px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        .episode-card {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .episode-card h3 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .episode-card p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .episode-card .cta-button {
+            padding: 10px 22px;
+            font-size: 0.9rem;
+            align-self: center;
+        }
+
         /* --- Listen Now Section --- */
-#listen { padding: 60px 0; text-align: center; }
-.platform-links a {
-    display: inline-block;
-    margin: 10px 15px;
-    padding: 12px 25px;
-    border: 2px solid var(--text-color);
-    color: var(--text-color);
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-.platform-links a:hover {
-    background-color: var(--text-color);
-    color: var(--white-color);
-    transform: scale(1.05);
-}
+        #listen { padding: 60px 0; text-align: center; }
+        .platform-links a {
+            display: inline-block;
+            margin: 10px 15px;
+            padding: 12px 25px;
+            border: 2px solid var(--text-color);
+            color: var(--text-color);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .platform-links a:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            transform: scale(1.05);
+        }
 
-/* --- Contact Form --- */
-#contact-form { max-width: 600px; margin: 40px auto 0 auto; display: flex; flex-direction: column; text-align: left;}
-#contact-form label { font-weight: bold; margin-top: 15px; margin-bottom: 5px; }
-#contact-form input, #contact-form textarea {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-family: var(--body-font);
-    font-size: 1rem;
-    background: var(--card-bg);
-    color: var(--text-color);
-    border-color: var(--border-color);
-    margin-bottom: 10px; /* Extra insurance for spacing */
-}
-    
+        /* --- Contact Form --- */
+        #contact-form {
+            max-width: 600px;
+            margin: 40px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        #contact-form label { font-weight: bold; margin-top: 15px; margin-bottom: 5px; }
+        #contact-form input, #contact-form textarea {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--body-font);
+            font-size: 1rem;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        #contact-form button {
+            margin-top: 30px;
+            cursor: pointer;
+            border: none;
+        }
 
-#contact-form button {
-    margin-top: 30px; /* This creates the gap you see in your 'before' photo */
-    cursor: pointer;
-    border: none; /* Keeps it looking smooth like your screenshot */
-}
         /* --- Footer --- */
-        .main-footer { text-align: center; padding: 30px; border-top: 1px solid rgba(0,0,0,0.05); }
+        .main-footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
     </style>
 </head>
 <body>
@@ -223,8 +279,8 @@ img { max-width: 100%; height: auto; }
                     <li><a href="index.html#listen">Listen Now</a></li>
                     <li><a href="blog.html">Boots' Patch Notes</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
-                    <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
                 </ul>
+                <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
             </nav>
         </div>
     </header>
@@ -237,65 +293,67 @@ img { max-width: 100%; height: auto; }
                 <a href="#episodes" class="cta-button">Check out the Latest Episode</a>
             </div>
         </section>
-<section id="about" class="content-section">
-    <div class="container">
-        <h2>Meet The Hosts</h2>
-        
-        <div class="hosts-container">
-            <div class="host-profile">
-                <img src="Boots.jpg" alt="A photo of LilacBoots">
-                <h3>LilacBoots</h3>
-                <p class="host-title">Host & Xbox/PC Lead</p>
-                <p>As a lifelong gamer who first fell in love with PC games at age seven, my world has always revolved around technology. I founded The Scroll in 2020 to create a dedicated space for our voices in the gaming world and to share my passion for the Xbox and PC ecosystems.</p>
-            </div>
 
-            <div class="host-profile">
-                <img src="Frank.jpg" alt="A photo of Frank Grouch">
-                <h3>Frank Grouch</h3>
-                <p class="host-title">Co-Host & Sony Correspondent</p>
-                <p>Frank joined the show in 2021, and the podcast has never been funnier. As our resident Sony Correspondent, he's always ready to debate the latest PlayStation news. Hailing from the Philly/Delaware area, Frank brings sharp wit and stand-up comedy experience to every show.</p>
+        <section id="about" class="content-section">
+            <div class="container">
+                <h2>Meet The Hosts</h2>
+                <div class="hosts-container">
+                    <div class="host-profile">
+                        <img src="Boots.jpg" alt="A photo of LilacBoots">
+                        <h3>LilacBoots</h3>
+                        <p class="host-title">Host &amp; Xbox/PC Lead</p>
+                        <p>As a lifelong gamer who first fell in love with PC games at age seven, my world has always revolved around technology. I founded The Scroll in 2020 to create a dedicated space for our voices in the gaming world and to share my passion for the Xbox and PC ecosystems.</p>
+                    </div>
+
+                    <div class="host-profile">
+                        <img src="Frank.jpg" alt="A photo of Frank Grouch">
+                        <h3>Frank Grouch</h3>
+                        <p class="host-title">Co-Host &amp; Sony Correspondent</p>
+                        <p>Frank joined the show in 2021, and the podcast has never been funnier. As our resident Sony Correspondent, he's always ready to debate the latest PlayStation news. Hailing from the Philly/Delaware area, Frank brings sharp wit and stand-up comedy experience to every show.</p>
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
+
         <section id="episodes" class="container">
             <h2>Recent Episodes</h2>
-            <div class="episodes-grid">
-                </div>
+            <div class="episodes-grid"></div>
         </section>
     </main>
-<section id="listen">
-    <div class="container">
-        <h2>Where to Listen</h2>
-        <p>The Scroll is available on all major podcast platforms. Subscribe so you never miss an episode!</p>
-        <div class="platform-links">
-            <a href="https://podcasts.apple.com/us/podcast/the-scroll/id1497899456" target="_blank">Apple Podcasts</a>
-            <a href="https://open.spotify.com/show/1YNqlVSlpZjNKJU6x4jzBl" target="_blank">Spotify</a>
-            <a href="https://www.youtube.com/@LilacBoots" target="_blank">YouTube</a>
-            <a href="https://music.amazon.com/podcasts/ef64fbe5-6fca-44c9-be92-7532546be69a/the-scroll" target="_blank">Amazon Music</a>
-            <a href="https://www.iheart.com/podcast/269-the-scroll-105609117/" target="_blank">iHeart Radio</a>
+
+    <section id="listen">
+        <div class="container">
+            <h2>Where to Listen</h2>
+            <p>The Scroll is available on all major podcast platforms. Subscribe so you never miss an episode!</p>
+            <div class="platform-links">
+                <a href="https://podcasts.apple.com/us/podcast/the-scroll/id1497899456" target="_blank">Apple Podcasts</a>
+                <a href="https://open.spotify.com/show/1YNqlVSlpZjNKJU6x4jzBl" target="_blank">Spotify</a>
+                <a href="https://www.youtube.com/@LilacBoots" target="_blank">YouTube</a>
+                <a href="https://music.amazon.com/podcasts/ef64fbe5-6fca-44c9-be92-7532546be69a/the-scroll" target="_blank">Amazon Music</a>
+                <a href="https://www.iheart.com/podcast/269-the-scroll-105609117/" target="_blank">iHeart Radio</a>
+            </div>
         </div>
-    </div>
-</section>
-<section id="contact" class="content-section">
-    <div class="container">
-        <h2>Contact Us</h2>
-        <p style="text-align: center; max-width: 600px; margin: 0 auto;">Interested in a promotion, collaboration, or just want to say hi? Drop us a line using the form below.</p>
-        
-        <form id="contact-form" action="https://formspree.io/f/xanjaker" method="POST">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required>
-            
-            <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" required>
-            
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" required></textarea>
-            
-            <button type="submit" class="cta-button">Send Message</button>
-        </form>
-    </div>
-</section>
+    </section>
+
+    <section id="contact" class="content-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto;">Interested in a promotion, collaboration, or just want to say hi? Drop us a line using the form below.</p>
+            <form id="contact-form" action="https://formspree.io/f/xanjaker" method="POST">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
     <footer class="main-footer">
         <p>© 2020-2026 The Scroll Podcast. All Rights Reserved.</p>
     </footer>
@@ -322,26 +380,24 @@ img { max-width: 100%; height: auto; }
         }
         renderEpisodes();
     </script>
-<script>
-    const toggleBtn = document.getElementById('theme-toggle');
-    const body = document.body;
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
 
-    // 1. Check saved preference (or fall back to their OS dark mode setting)
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        body.classList.add('dark-mode');
-        toggleBtn.textContent = '☀️';
-    }
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            body.classList.add('dark-mode');
+            toggleBtn.textContent = '☀️';
+        }
 
-    // 2. Toggle and save on click
-    toggleBtn.addEventListener('click', () => {
-        body.classList.toggle('dark-mode');
-        const isDark = body.classList.contains('dark-mode');
-        toggleBtn.textContent = isDark ? '☀️' : '🌙';
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
-</script>
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            toggleBtn.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+    </script>
 </body>
 </html>
