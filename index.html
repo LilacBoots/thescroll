@@ -49,12 +49,17 @@ body {
     top: 0;
     border-bottom: 1px solid var(--border-color);
 }
-.header-container { max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
-.logo { display: flex; align-items: center; text-decoration: none; color: var(--text-color); font-family: var(--heading-font); font-size: 2rem; }
-.logo img { width: 50px; margin-right: 10px; }
-.main-nav { display: flex; align-items: center; }
-.main-nav ul { list-style: none; display: flex; align-items: center; margin: 0; padding: 0; }
-.main-nav a { color: var(--text-color); text-decoration: none; font-weight: bold; padding: 10px 15px; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--heading-font); font-weight: 400; }
+h1 { font-size: 4rem; margin-bottom: 1rem; }
+h2 { font-size: 3rem; text-align: center; margin-top: 40px; margin-bottom: 30px; }
+img { max-width: 100%; height: auto; }
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
 #theme-toggle {
     background: transparent;
