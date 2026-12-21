@@ -6,85 +6,82 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <title>Boots' Patch Notes - The Scroll</title>
     <style>
-        /* Default Light Mode */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Patrick+Hand&display=swap');
+
 :root {
-    --bg-color: #f9f9fb;
-    --card-bg: #ffffff;
-    --text-color: #1a1a2e;
+    --bg-color: #F5F0FA;
+    --card-bg: #FFFFFF;
+    --header-bg: rgba(255, 255, 255, 0.7);
+    --text-color: #4B2A4E;
     --muted-text: #555566;
-    --border-color: #e0e0e8;
-    --accent-color: #6a0dad; /* Adjust to my LilacBoots purple */
+    --border-color: rgba(0, 0, 0, 0.05);
+    --gradient-start: #8A4FFF;
+    --gradient-end: #E89AFE;
+    --white-color: #FFFFFF;
+    --heading-font: 'Patrick Hand', cursive;
+    --body-font: 'Montserrat', sans-serif;
 }
 
-/* Dark Mode Overrides */
 body.dark-mode {
     --bg-color: #0f0f17;
     --card-bg: #1a1a26;
+    --header-bg: rgba(15, 15, 23, 0.85);
     --text-color: #f0f0f5;
     --muted-text: #a0a0b5;
     --border-color: #2c2c3e;
-    --accent-color: #b57edc;
 }
 
-/* Apply the variables to your page */
 body {
+    margin: 0;
+    font-family: var(--body-font);
     background-color: var(--bg-color);
     color: var(--text-color);
+    line-height: 1.6;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Example for blog cards / episode boxes / containers */
-.blog-post,
-.episode-card,
-.host-profile {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
+/* Navigation (Same as Index) */
+.main-header {
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--border-color);
 }
+.header-container { max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; text-decoration: none; color: var(--text-color); font-family: var(--heading-font); font-size: 2rem; }
+.logo img { width: 50px; margin-right: 10px; }
+.main-nav { display: flex; align-items: center; }
+.main-nav ul { list-style: none; display: flex; align-items: center; margin: 0; padding: 0; }
+.main-nav a { color: var(--text-color); text-decoration: none; font-weight: bold; padding: 10px 15px; }
 
-/* Toggle Button Styling */
 #theme-toggle {
-    background: var(--card-bg);
+    background: transparent;
     color: var(--text-color);
-    border: 1px solid var(--border-color);
-    padding: 6px 12px;
-    border-radius: 20px;
+    border: none;
+    padding: 6px;
+    margin-left: 6px;
+    font-size: 1.15rem;
+    line-height: 1;
     cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
 #theme-toggle:hover {
-    border-color: var(--accent-color);
+    background-color: rgba(138, 79, 255, 0.12);
+    transform: scale(1.1);
 }
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Patrick+Hand&display=swap');
-
-        :root {
-            --bg-color: #F5F0FA;
-            --text-color: #4B2A4E;
-            --gradient-start: #8A4FFF;
-            --gradient-end: #E89AFE;
-            --white-color: #FFFFFF;
-            --heading-font: 'Patrick Hand', cursive;
-            --body-font: 'Montserrat', sans-serif;
-        }
-
-        body { margin: 0; font-family: var(--body-font); background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; }
-        
-        /* Navigation (Same as Index) */
-        .main-header { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); padding: 10px 0; position: sticky; top: 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
-        .header-container { max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; text-decoration: none; color: var(--text-color); font-family: var(--heading-font); font-size: 2rem; }
-        .logo img { width: 50px; margin-right: 10px; }
-        .main-nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
-        .main-nav a { color: var(--text-color); text-decoration: none; font-weight: bold; padding: 10px 15px; }
 
         /* Blog Layout */
         .blog-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
         .blog-header { text-align: center; margin-bottom: 50px; }
         .blog-header h1 { font-family: var(--heading-font); font-size: 4rem; color: var(--gradient-start); margin-bottom: 0; }
 
-        .editorial-entry { background: var(--white-color); padding: 40px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .editorial-entry { background: var(--card-bg); padding: 40px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
         .category { display: inline-block; background: var(--gradient-start); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; }
         .read-more { color: var(--gradient-start); text-decoration: none; font-weight: bold; }
         .blog-content p {
@@ -118,7 +115,7 @@ body {
                     <li><a href="blog.html">Boots' Patch Notes</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
                 </ul>
-                <button id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark</button>
+                <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
             </nav>
         </div>
     </header>
