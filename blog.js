@@ -1,4 +1,38 @@
 const blogPosts = [
+       {
+        title: "Boots' Patch Notes: 2026 Year-End Wrap-Up",
+        date: "December 21, 2026",
+        category: "Year-End Wrap-Up",
+        preview: "Looking back at our 2026 Spotify Wrapped numbers, our first indie studio outreach, and a wild year of gaming news on The Scroll.",
+        content: `
+            <p>Hey everyone! Before Frank and I officially sign off for our holiday break (we'll be back in January!), I wanted to take a minute on <em>Boots' Patch Notes</em> to look back at what has honestly been a wild, exhausting, and really rewarding year for <em>The Scroll</em>.</p>
+
+            <p>When you're recording week after week, chasing news, and editing audio, it's easy to lose track of how much ground you actually covered. Seeing our <strong>2026 Spotify Wrapped for Creators</strong> stats made it real—we definitely put the work in this year:</p>
+            <ul>
+                <li><strong>+100% increase in new listeners</strong></li>
+                <li><strong>More comments than 86% of other shows</strong> (seriously, you guys never hold back in the comments!)</li>
+                <li><strong>Higher average rating than 74% of shows</strong></li>
+                <li><strong>5 countries reached worldwide</strong> (shout-out to the US, Canada, Australia, the UK, and South Africa!)</li>
+                <li><strong>Top 5 show for 7 fans, and the #1 show for 5 of you</strong></li>
+            </ul>
+
+            <p>On top of the numbers, 2026 also brought a huge personal milestone: <strong>our very first legit indie studio outreach</strong>. Getting a review key for <em>Goo Deer</em> from VML Studios and delivering a full on-air review was a surreal moment that made <em>The Scroll</em> feel officially on the radar.</p>
+
+            <p>Of course, the gaming industry didn't let us rest for a second. We spent the year breaking down:</p>
+            <ul>
+                <li><strong>Corporate consolidation &amp; ownership drama:</strong> From EA's $55 billion buyout and rebrand into "SaudEA" (and now merging into Savvy Entertainment) to digital lockouts proving that "offline mode is a lie."</li>
+                <li><strong>AI slop fatigue:</strong> Valve canceling February's Steam Next Fest over AI slop, fans suspecting rogue AI ports on Steam, and Frank going completely scorched-earth on knockoff games like <em>Slay the Tire</em>.</li>
+                <li><strong>All the unhinged headlines in between:</strong> Sony dropping <em>Physint</em>, <em>Wolfenstein 3</em> finally becoming official, <em>GTA VI</em>'s sketchy Game Awards eligibility cutoff, and plenty of #BootsToTheFace rants along the way.</li>
+            </ul>
+
+            <p>If you're new here—or just want something to queue up while traveling for the holidays—our top episode of 2026 was <strong><em>"Don't Stop Me Now"</em></strong>. And if you haven't checked out our year-end holiday finale yet, go give it a listen and drop what was on your 10-year-old Christmas list in the comments!</p>
+
+            <p>Thank you to everyone who listened, rated, commented, and hung out with us across YouTube, Spotify, Apple Podcasts, X, Bluesky, and Facebook this year. Have a safe, happy holiday season, and we'll see you in 2027!</p>
+
+            <p><strong>— LilacBoots</strong></p>
+        `
+    },     
+    
     {
     title: "Tired of the Treadmill: Why I'm Sticking to Indies and Going Retro",
     date: "October 12, 2026",
